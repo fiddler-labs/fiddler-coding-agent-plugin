@@ -1,6 +1,2 @@
-# Changes here decide what code runs on every developer machine with the
-# plugin installed (shim, hooks, release pins, checksums, CI/release).
-# Enforced only if the "Protect main" ruleset requires code-owner review.
-# @fiddler-labs/integrations needs write access to this repo for its entries
-# to take effect; until then the individual owner below applies.
+# Default owners for every file in the repository.
 *                  @fiddler-labs/integrations @samikshan-fiddler
