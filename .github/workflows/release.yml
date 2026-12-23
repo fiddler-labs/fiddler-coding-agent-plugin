@@ -21,9 +21,12 @@ jobs:
     needs: [checks]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # GoReleaser publishes via GITHUB_TOKEN; don't leave a
+          # contents:write credential in .git/config for later steps.
+          persist-credentials: false
       - name: Verify tag matches plugin.json
         run: |
           set -euo pipefail
@@ -59,7 +62,7 @@ jobs:
           fi
 
           echo "Version guard passed: tag=$VERSION plugin.json=$PLUGIN_VERSION"
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -71,14 +74,14 @@ jobs:
       # contents:write token, so the tool it runs changes only through a
       # reviewed PR. Keep both steps here and checks.yml on the same version.
       - name: Build a snapshot (no publish)
-        uses: goreleaser/goreleaser-action@v7
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
           version: v2.20.0
           args: release --snapshot --clean
       - name: Verify built binaries match the committed checksums
         run: diff -u <(LC_ALL=C sort -k2 checksums.txt) <(LC_ALL=C sort -k2 dist/checksums.txt)
-      - uses: goreleaser/goreleaser-action@v7
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
           version: v2.20.0

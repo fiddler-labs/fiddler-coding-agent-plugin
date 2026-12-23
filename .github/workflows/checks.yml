@@ -38,8 +38,10 @@ jobs:
       # must still give LF scripts, which test/shim then exercises.
       - name: Git line-ending config
         run: git config --show-origin --get core.autocrlf || echo "core.autocrlf unset"
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -75,8 +77,10 @@ jobs:
     name: lint & format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -88,13 +92,13 @@ jobs:
           fi
       - name: bash -n scripts/on-event.sh
         run: bash -n scripts/on-event.sh
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: v2.15.0
       # Same linters with Windows build constraints, so Windows-only code paths
       # and Windows-specific API misuse are checked too.
       - name: golangci-lint (GOOS=windows)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         env:
           GOOS: windows
         with:
@@ -110,9 +114,10 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Did this PR change checksums.txt or the plugin version?
         id: changed
         env:
@@ -132,7 +137,7 @@ jobs:
             echo "neither checksums.txt nor the plugin version changed; skipping"
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: steps.changed.outputs.run == 'true'
         with:
           go-version-file: go.mod
@@ -142,7 +147,7 @@ jobs:
         run: echo "GOTOOLCHAIN=$(awk '/^toolchain /{print $2}' go.mod)" >> "$GITHUB_ENV"
       - name: Build a snapshot (no publish)
         if: steps.changed.outputs.run == 'true'
-        uses: goreleaser/goreleaser-action@v7
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
           # Keep in sync with release.yml, so this check builds with the same
