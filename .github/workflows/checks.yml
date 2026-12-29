@@ -92,13 +92,13 @@ jobs:
           fi
       - name: bash -n scripts/on-event.sh
         run: bash -n scripts/on-event.sh
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.15.0
       # Same linters with Windows build constraints, so Windows-only code paths
       # and Windows-specific API misuse are checked too.
       - name: golangci-lint (GOOS=windows)
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         env:
           GOOS: windows
         with:
